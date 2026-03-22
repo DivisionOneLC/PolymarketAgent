@@ -1,0 +1,15 @@
+version: "3.9"
+
+services:
+  agent:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: polymarket-agent
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+    # Override CMD for custom run parameters (uncomment to customise):
+    # command: ["run", "--interval", "15", "--limit", "20"]
